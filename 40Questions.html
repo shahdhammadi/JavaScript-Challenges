@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Challenges: 40 Complete Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .challenge-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            color: white;
+            background: #3498db;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .challenge {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            height: fit-content;
+        }
+        
+        .challenge h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .challenge-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .challenge p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.2rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 1rem 0;
+            line-height: 1.5;
+            font-size: 0.85rem;
+        }
+        
+        .demo-section {
+            background-color: #f0f7ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .demo-section h4 {
+            color: #2c3e50;
+            margin-bottom: 0.75rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+        
+        .input-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        input, select {
+            padding: 0.6rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+            flex: 1;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            background-color: #e8f4fc;
+        }
+        
+        .result h4 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .console-output {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin-top: 0.5rem;
+            min-height: 40px;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+        
+        .truthy {
+            color: #2ecc71;
+        }
+        
+        .falsy {
+            color: #e74c3c;
+        }
+        
+        .object-display {
+            background-color: #e8f4fc;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin-top: 0.5rem;
+            white-space: pre-wrap;
+        }
+        
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 900px) {
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .content {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .input-row {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JavaScript Challenges: 40 Complete Questions</h1>
+            <p class="subtitle">Control Structures, Functions, Objects & Arrays</p>
+        </header>
+        
+        <div class="content">
+            <!-- Control Structures Section -->
+            <div class="challenge-section">
+                <h2 class="section-title">A) Control Structures: 20 Challenges</h2>
+                <div class="challenges-grid">
+                    <!-- Challenge 1 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">1</span> Age Status Classifier</h3>
+                        <p>Write code that sets status to "child", "teen", or "adult" based on age (child <13, teen 13–17, adult ≥18).</p>
+                        <div class="code-block">
+function classifyAge(age) {
+  if (age < 13) {
+    return "child";
+  } else if (age >= 13 && age <= 17) {
+    return "teen";
+  } else {
+    return "adult";
+  }
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="ageInput">Enter an age:</label>
+                                <input type="number" id="ageInput" min="0" max="120" placeholder="Enter age">
+                            </div>
+                            <button id="classifyBtn">Classify Age</button>
+                            <div class="result" id="result1">
+                                <h4>Result:</h4>
+                                <p id="result1Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 2 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">2</span> Truthy/Falsy Prediction</h3>
+                        <p>Predict the console output: let x = 0; if (x) { console.log("truthy"); } else { console.log("falsy"); }</p>
+                        <div class="code-block">
+let x = 0;
+if (x) { 
+  console.log("truthy"); 
+} else { 
+  console.log("falsy"); 
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Test the Code</h4>
+                            <button id="truthyFalsyBtn">Run Code</button>
+                            <div class="result" id="result2">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 3 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">3</span> Positive, Negative, or Zero</h3>
+                        <p>Given let num = -5;, print "positive", "negative", or "zero" using if/else if/else.</p>
+                        <div class="code-block">
+function checkNumber(num) {
+  if (num > 0) {
+    return "positive";
+  } else if (num < 0) {
+    return "negative";
+  } else {
+    return "zero";
+  }
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="numberInput">Enter a number:</label>
+                                <input type="number" id="numberInput" placeholder="Enter any number" value="-5">
+                            </div>
+                            <button id="checkNumberBtn">Check Number</button>
+                            <div class="result" id="result3">
+                                <h4>Result:</h4>
+                                <p id="result3Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 4 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">4</span> Equality Comparison</h3>
+                        <p>You have let a = "10"; let b = 10;. Use if to log whether a == b and whether a === b with proper messages.</p>
+                        <div class="code-block">
+let a = "10";
+let b = 10;
+
+if (a == b) {
+  console.log("a == b is true (loose equality)");
+} else {
+  console.log("a == b is false (loose equality)");
+}
+
+if (a === b) {
+  console.log("a === b is true (strict equality)");
+} else {
+  console.log("a === b is false (strict equality)");
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Test the Code</h4>
+                            <button id="equalityBtn">Run Comparison</button>
+                            <div class="result" id="result4">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput4"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 5 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">5</span> Grade Calculator</h3>
+                        <p>Read a score (0–100). If ≥90 print "A", ≥80 "B", ≥70 "C", ≥60 "D", else "F".</p>
+                        <div class="code-block">
+function calculateGrade(score) {
+  if (score >= 90) return "A";
+  else if (score >= 80) return "B";
+  else if (score >= 70) return "C";
+  else if (score >= 60) return "D";
+  else return "F";
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="scoreInput">Enter a score (0-100):</label>
+                                <input type="number" id="scoreInput" min="0" max="100" placeholder="Enter score" value="85">
+                            </div>
+                            <button id="calculateGradeBtn">Calculate Grade</button>
+                            <div class="result" id="result5">
+                                <h4>Result:</h4>
+                                <p id="result5Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 6 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">6</span> Fix Temperature Logic</h3>
+                        <p>Fix the logic to make "warm" print for temp = 30.</p>
+                        <div class="code-block">
+// Original (buggy) code:
+let temp = 30;
+if (temp > 30) console.log("hot")
+else if (temp > 20) console.log("warm")
+else console.log("cold")
+
+// Fixed code:
+let temp = 30;
+if (temp >= 30) console.log("hot")
+else if (temp >= 20) console.log("warm")
+else console.log("cold")
+                        </div>
+                        <div class="demo-section">
+                            <h4>Test Both Versions</h4>
+                            <div class="input-group">
+                                <label for="tempInput">Enter temperature:</label>
+                                <input type="number" id="tempInput" placeholder="Enter temperature" value="30">
+                            </div>
+                            <button id="buggyTempBtn">Run Buggy Code</button>
+                            <button id="fixedTempBtn">Run Fixed Code</button>
+                            <div class="result" id="result6">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput6"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 7 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">7</span> Even or Odd</h3>
+                        <p>Using if/else, print "even" if n % 2 === 0 or "odd" otherwise (assume n is an integer).</p>
+                        <div class="code-block">
+function checkEvenOdd(n) {
+  if (n % 2 === 0) {
+    return "even";
+  } else {
+    return "odd";
+  }
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="evenOddInput">Enter an integer:</label>
+                                <input type="number" id="evenOddInput" placeholder="Enter integer" value="7">
+                            </div>
+                            <button id="checkEvenOddBtn">Check Even/Odd</button>
+                            <div class="result" id="result7">
+                                <h4>Result:</h4>
+                                <p id="result7Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 8 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">8</span> User Permissions</h3>
+                        <p>Given const user = {role: "editor", active: true};, print "can-edit" only if role is "admin" or "editor" and active === true.</p>
+                        <div class="code-block">
+const user = {role: "editor", active: true};
+
+if ((user.role === "admin" || user.role === "editor") && user.active) {
+  console.log("can-edit");
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Test Different Users</h4>
+                            <div class="input-group">
+                                <label for="roleSelect">Select Role:</label>
+                                <select id="roleSelect">
+                                    <option value="admin">Admin</option>
+                                    <option value="editor" selected>Editor</option>
+                                    <option value="viewer">Viewer</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="activeCheck">Active:</label>
+                                <select id="activeCheck">
+                                    <option value="true" selected>True</option>
+                                    <option value="false">False</option>
+                                </select>
+                            </div>
+                            <button id="checkPermissionBtn">Check Permission</button>
+                            <div class="result" id="result8">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput8"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 9 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">9</span> Sum 1 to 100</h3>
+                        <p>Use a for loop to sum numbers 1..100 into sum and log it.</p>
+                        <div class="code-block">
+let sum = 0;
+for (let i = 1; i <= 100; i++) {
+  sum += i;
+}
+console.log("Sum:", sum);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Run the Code</h4>
+                            <button id="sumLoopBtn">Calculate Sum</button>
+                            <div class="result" id="result9">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput9"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 10 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">10</span> Countdown from 5</h3>
+                        <p>Using a while loop, print numbers from 5 down to 1.</p>
+                        <div class="code-block">
+let count = 5;
+while (count > 0) {
+  console.log(count);
+  count--;
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Run the Code</h4>
+                            <button id="countdownBtn">Run Countdown</button>
+                            <div class="result" id="result10">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput10"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 11 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">11</span> Do...While Simulation</h3>
+                        <p>With do...while, prompt-like simulation: increment count until it reaches 3; log inside the loop to show it runs at least once.</p>
+                        <div class="code-block">
+let count = 0;
+do {
+  console.log("Count:", count);
+  count++;
+} while (count < 3);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Run the Code</h4>
+                            <button id="doWhileBtn">Run Do...While</button>
+                            <div class="result" id="result11">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput11"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 12 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">12</span> Multiples of 3</h3>
+                        <p>Print the first 10 multiples of 3 with a for loop.</p>
+                        <div class="code-block">
+for (let i = 1; i <= 10; i++) {
+  console.log(3 * i);
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Run the Code</h4>
+                            <button id="multiplesBtn">Print Multiples</button>
+                            <div class="result" id="result12">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput12"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 13 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">13</span> Fix Infinite Loop</h3>
+                        <p>Given let i = 0; while (i < 3) { console.log(i); }, fix the infinite loop.</p>
+                        <div class="code-block">
+// Original (infinite) loop:
+let i = 0;
+while (i < 3) { 
+  console.log(i); 
+}
+
+// Fixed loop:
+let i = 0;
+while (i < 3) { 
+  console.log(i);
+  i++;  // Added increment
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Compare Both Versions</h4>
+                            <button id="infiniteLoopBtn">Run Infinite (Warning!)</button>
+                            <button id="fixedLoopBtn">Run Fixed Version</button>
+                            <div class="result" id="result13">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput13"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 14 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">14</span> Factorial Calculator</h3>
+                        <p>Using a loop, compute the factorial of n (assume n >= 0).</p>
+                        <div class="code-block">
+function factorial(n) {
+  let result = 1;
+  for (let i = 2; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="factorialInput">Enter a number:</label>
+                                <input type="number" id="factorialInput" min="0" max="20" placeholder="Enter n" value="5">
+                            </div>
+                            <button id="factorialBtn">Calculate Factorial</button>
+                            <div class="result" id="result14">
+                                <h4>Result:</h4>
+                                <p id="result14Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 15 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">15</span> Build String with Loop</h3>
+                        <p>Create a loop that builds a string "#####" (repeat # 5 times) and logs it once.</p>
+                        <div class="code-block">
+let str = "";
+for (let i = 0; i < 5; i++) {
+  str += "#";
+}
+console.log(str);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Run the Code</h4>
+                            <button id="stringBuilderBtn">Build String</button>
+                            <div class="result" id="result15">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput15"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 16 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">16</span> Count Divisible Numbers</h3>
+                        <p>Use a loop to count how many integers in 1..50 are divisible by both 2 and 5; log the count.</p>
+                        <div class="code-block">
+let count = 0;
+for (let i = 1; i <= 50; i++) {
+  if (i % 2 === 0 && i % 5 === 0) {
+    count++;
+  }
+}
+console.log("Count:", count);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Run the Code</h4>
+                            <button id="divisibleCountBtn">Count Numbers</button>
+                            <div class="result" id="result16">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput16"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 17 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">17</span> Weekday/Weekend Checker</h3>
+                        <p>Using switch(day), where day is "Mon" | "Tue" | ... | "Sun", log "weekday" for Mon–Fri and "weekend" for Sat/Sun.</p>
+                        <div class="code-block">
+function checkDayType(day) {
+  switch(day) {
+    case "Mon":
+    case "Tue":
+    case "Wed":
+    case "Thu":
+    case "Fri":
+      return "weekday";
+    case "Sat":
+    case "Sun":
+      return "weekend";
+    default:
+      return "invalid day";
+  }
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="daySelect">Select a day:</label>
+                                <select id="daySelect">
+                                    <option value="Mon">Monday</option>
+                                    <option value="Tue">Tuesday</option>
+                                    <option value="Wed">Wednesday</option>
+                                    <option value="Thu">Thursday</option>
+                                    <option value="Fri">Friday</option>
+                                    <option value="Sat">Saturday</option>
+                                    <option value="Sun">Sunday</option>
+                                </select>
+                            </div>
+                            <button id="checkDayBtn">Check Day Type</button>
+                            <div class="result" id="result17">
+                                <h4>Result:</h4>
+                                <p id="result17Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 18 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">18</span> Season from Month</h3>
+                        <p>Convert numeric month (1–12) to season text using switch: "Winter", "Spring", "Summer", "Autumn".</p>
+                        <div class="code-block">
+function getSeason(month) {
+  switch(month) {
+    case 12: case 1: case 2:
+      return "Winter";
+    case 3: case 4: case 5:
+      return "Spring";
+    case 6: case 7: case 8:
+      return "Summer";
+    case 9: case 10: case 11:
+      return "Autumn";
+    default:
+      return "Invalid month";
+  }
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="monthInput">Enter month (1-12):</label>
+                                <input type="number" id="monthInput" min="1" max="12" placeholder="Enter month" value="1">
+                            </div>
+                            <button id="seasonBtn">Get Season</button>
+                            <div class="result" id="result18">
+                                <h4>Result:</h4>
+                                <p id="result18Text"></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 19 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">19</span> Traffic Light Prediction</h3>
+                        <p>Predict output: const color = "green"; switch (color) { case "red": console.log("stop"); break; case "yellow": console.log("slow"); break; default: console.log("go"); }</p>
+                        <div class="code-block">
+const color = "green";
+switch (color) {
+  case "red": 
+    console.log("stop"); 
+    break;
+  case "yellow": 
+    console.log("slow"); 
+    break;
+  default: 
+    console.log("go");
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Test the Code</h4>
+                            <button id="trafficLightBtn">Run Code</button>
+                            <div class="result" id="result19">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput19"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 20 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">20</span> Command Handler</h3>
+                        <p>Write a switch on command ("start"|"stop"|"pause") calling the respective function (start(), stop(), pause()), and a default logging "unknown".</p>
+                        <div class="code-block">
+function handleCommand(command) {
+  switch(command) {
+    case "start":
+      start();
+      break;
+    case "stop":
+      stop();
+      break;
+    case "pause":
+      pause();
+      break;
+    default:
+      console.log("unknown command");
+  }
+}
+
+function start() { console.log("Starting..."); }
+function stop() { console.log("Stopping..."); }
+function pause() { console.log("Pausing..."); }
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try Different Commands</h4>
+                            <div class="input-group">
+                                <label for="commandSelect">Select a command:</label>
+                                <select id="commandSelect">
+                                    <option value="start">Start</option>
+                                    <option value="stop">Stop</option>
+                                    <option value="pause">Pause</option>
+                                    <option value="invalid">Invalid Command</option>
+                                </select>
+                            </div>
+                            <button id="commandBtn">Execute Command</button>
+                            <div class="result" id="result20">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput20"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Functions Section -->
+            <div class="challenge-section">
+                <h2 class="section-title">B) Functions: 10 Challenges</h2>
+                <div class="challenges-grid">
+                    <!-- Challenge 21 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">21</span> Function Declaration</h3>
+                        <p>Create add(a,b) that returns the sum. Call it and log the result.</p>
+                        <div class="code-block">
+// Function declaration
+function add(a, b) {
+  return a + b;
+}
+
+// Usage
+console.log(add(5, 3)); // 8
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="addA">First number:</label>
+                                    <input type="number" id="addA" value="5">
+                                </div>
+                                <div class="input-group">
+                                    <label for="addB">Second number:</label>
+                                    <input type="number" id="addB" value="3">
+                                </div>
+                            </div>
+                            <button id="addBtn">Calculate Sum</button>
+                            <div class="result" id="result21">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput21"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 22 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">22</span> Function Expression</h3>
+                        <p>Assign a function to const greet that returns "Hello, name". Test it.</p>
+                        <div class="code-block">
+// Function expression
+const greet = function(name) {
+  return `Hello, ${name}`;
+};
+
+// Usage
+console.log(greet("Alice")); // "Hello, Alice"
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="greetName">Enter your name:</label>
+                                <input type="text" id="greetName" value="Alice">
+                            </div>
+                            <button id="greetBtn">Greet</button>
+                            <div class="result" id="result22">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput22"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 23 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">23</span> Anonymous Function</h3>
+                        <p>Pass an anonymous function to setTimeout that logs "done" after 500ms.</p>
+                        <div class="code-block">
+// Anonymous function in setTimeout
+setTimeout(function() {
+  console.log("done");
+}, 500);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="delayInput">Delay (ms):</label>
+                                <input type="number" id="delayInput" value="1000" min="100" max="5000">
+                            </div>
+                            <button id="timeoutBtn">Start Timer</button>
+                            <div class="result" id="result23">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput23">Waiting for timer...</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 24 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">24</span> Hoisting Comparison</h3>
+                        <p>Compare behavior: Call declared() before its declaration and expressed() before its assignment.</p>
+                        <div class="code-block">
+// This works due to hoisting
+console.log(declared());
+
+// This causes an error
+console.log(expressed()); // ReferenceError
+
+function declared(){ return "A"; }
+const expressed = function(){ return "B"; };
+                        </div>
+                        <div class="demo-section">
+                            <h4>Test Both Cases</h4>
+                            <button id="hoistingBtn">Run Hoisting Test</button>
+                            <div class="result" id="result24">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput24"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 25 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">25</span> Even/Odd Checker</h3>
+                        <p>Write a function isEven(n) that returns a boolean. Use it inside an if to log "even"/"odd".</p>
+                        <div class="code-block">
+function isEven(n) {
+  return n % 2 === 0;
+}
+
+// Usage
+let num = 7;
+if (isEven(num)) {
+  console.log("even");
+} else {
+  console.log("odd");
+}
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-group">
+                                <label for="evenOddInput25">Enter a number:</label>
+                                <input type="number" id="evenOddInput25" value="7">
+                            </div>
+                            <button id="evenOddBtn25">Check Even/Odd</button>
+                            <div class="result" id="result25">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput25"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 26 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">26</span> Default Parameters - Power</h3>
+                        <p>Create pow(base, exp = 2) that raises base to exp (default square). Log pow(5) and pow(2,3).</p>
+                        <div class="code-block">
+function pow(base, exp = 2) {
+  return Math.pow(base, exp);
+}
+
+// Usage
+console.log(pow(5));    // 25 (5²)
+console.log(pow(2, 3)); // 8 (2³)
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="powBase">Base:</label>
+                                    <input type="number" id="powBase" value="5">
+                                </div>
+                                <div class="input-group">
+                                    <label for="powExp">Exponent (optional):</label>
+                                    <input type="number" id="powExp" placeholder="Default is 2">
+                                </div>
+                            </div>
+                            <button id="powBtn">Calculate Power</button>
+                            <div class="result" id="result26">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput26"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 27 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">27</span> Default Parameters - Format Name</h3>
+                        <p>Write formatName(first, last = "") that returns "first last" trimmed (no extra space if last missing).</p>
+                        <div class="code-block">
+function formatName(first, last = "") {
+  return `${first} ${last}`.trim();
+}
+
+// Usage
+console.log(formatName("John", "Doe")); // "John Doe"
+console.log(formatName("Jane"));        // "Jane"
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="firstName">First Name:</label>
+                                    <input type="text" id="firstName" value="John">
+                                </div>
+                                <div class="input-group">
+                                    <label for="lastName">Last Name (optional):</label>
+                                    <input type="text" id="lastName" value="Doe">
+                                </div>
+                            </div>
+                            <button id="formatNameBtn">Format Name</button>
+                            <div class="result" id="result27">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput27"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 28 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">28</span> Default Parameters - Safe Division</h3>
+                        <p>Write safeDivide(a, b = 1) that returns a / b and handles b === 0 by returning "∞".</p>
+                        <div class="code-block">
+function safeDivide(a, b = 1) {
+  if (b === 0) return "∞";
+  return a / b;
+}
+
+// Usage
+console.log(safeDivide(10, 2)); // 5
+console.log(safeDivide(10, 0)); // "∞"
+console.log(safeDivide(10));    // 10
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="dividend">Dividend:</label>
+                                    <input type="number" id="dividend" value="10">
+                                </div>
+                                <div class="input-group">
+                                    <label for="divisor">Divisor (optional):</label>
+                                    <input type="number" id="divisor" value="2">
+                                </div>
+                            </div>
+                            <button id="divideBtn">Divide</button>
+                            <div class="result" id="result28">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput28"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 29 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">29</span> Default Parameters - Discount</h3>
+                        <p>Write applyDiscount(price, percent = 10) returning discounted price. Test with/without second arg.</p>
+                        <div class="code-block">
+function applyDiscount(price, percent = 10) {
+  return price * (1 - percent/100);
+}
+
+// Usage
+console.log(applyDiscount(100));     // 90 (10% off)
+console.log(applyDiscount(100, 20)); // 80 (20% off)
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="price">Price:</label>
+                                    <input type="number" id="price" value="100">
+                                </div>
+                                <div class="input-group">
+                                    <label for="discount">Discount % (optional):</label>
+                                    <input type="number" id="discount" placeholder="Default is 10%">
+                                </div>
+                            </div>
+                            <button id="discountBtn">Apply Discount</button>
+                            <div class="result" id="result29">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput29"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 30 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">30</span> Default Parameters - Repeat Text</h3>
+                        <p>Create repeatText(text, times = 1) that returns text repeated times times (no arrays). Test repeatText("Hi",3).</p>
+                        <div class="code-block">
+function repeatText(text, times = 1) {
+  let result = "";
+  for (let i = 0; i < times; i++) {
+    result += text;
+  }
+  return result;
+}
+
+// Usage
+console.log(repeatText("Hi", 3)); // "HiHiHi"
+console.log(repeatText("Hello")); // "Hello"
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="repeatText">Text:</label>
+                                    <input type="text" id="repeatText" value="Hi">
+                                </div>
+                                <div class="input-group">
+                                    <label for="repeatTimes">Times (optional):</label>
+                                    <input type="number" id="repeatTimes" value="3" min="1">
+                                </div>
+                            </div>
+                            <button id="repeatBtn">Repeat Text</button>
+                            <div class="result" id="result30">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput30"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Objects & Arrays Section -->
+            <div class="challenge-section">
+                <h2 class="section-title">C) Objects & Arrays: 10 Challenges</h2>
+                <div class="challenges-grid">
+                    <!-- Challenge 31 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">31</span> Object Literal - Book</h3>
+                        <p>Create an object book with properties: title, author, year. Log book.title.</p>
+                        <div class="code-block">
+const book = {
+  title: "The Great Gatsby",
+  author: "F. Scott Fitzgerald",
+  year: 1925
+};
+
+console.log(book.title); // "The Great Gatsby"
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="bookBtn">Create and Log Book</button>
+                            <div class="result" id="result31">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput31"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 32 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">32</span> Object Operations</h3>
+                        <p>Add a new property pages to book. Then delete year. Log the object after each operation.</p>
+                        <div class="code-block">
+const book = {
+  title: "The Great Gatsby",
+  author: "F. Scott Fitzgerald",
+  year: 1925
+};
+
+// Add property
+book.pages = 218;
+console.log("After adding pages:", book);
+
+// Delete property
+delete book.year;
+console.log("After deleting year:", book);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="objectOpsBtn">Run Object Operations</button>
+                            <div class="result" id="result32">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput32"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 33 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">33</span> Object Function - Full Name</h3>
+                        <p>Write a function fullName(user) that returns "first last" from: const user = { first: "Nader", last: "Hantash" };</p>
+                        <div class="code-block">
+const user = { first: "Nader", last: "Hantash" };
+
+function fullName(user) {
+  return `${user.first} ${user.last}`;
+}
+
+console.log(fullName(user)); // "Nader Hantash"
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="userFirst">First Name:</label>
+                                    <input type="text" id="userFirst" value="Nader">
+                                </div>
+                                <div class="input-group">
+                                    <label for="userLast">Last Name:</label>
+                                    <input type="text" id="userLast" value="Hantash">
+                                </div>
+                            </div>
+                            <button id="fullNameBtn">Get Full Name</button>
+                            <div class="result" id="result33">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput33"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 34 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">34</span> Object Update</h3>
+                        <p>Given: const person = { name: "Lina", age: 25 }; Update age to 26 and log both before and after.</p>
+                        <div class="code-block">
+const person = { name: "Lina", age: 25 };
+
+console.log("Before:", person);
+person.age = 26;
+console.log("After:", person);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="updateAgeBtn">Update Age</button>
+                            <div class="result" id="result34">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput34"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 35 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">35</span> Object Toggle</h3>
+                        <p>Create settings with theme: "light" and lang: "en". Toggle theme to "dark" using an if.</p>
+                        <div class="code-block">
+const settings = {
+  theme: "light",
+  lang: "en"
+};
+
+// Toggle theme
+if (settings.theme === "light") {
+  settings.theme = "dark";
+} else {
+  settings.theme = "light";
+}
+
+console.log(settings);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="toggleThemeBtn">Toggle Theme</button>
+                            <div class="result" id="result35">
+                                <h4>Result:</h4>
+                                <div class="object-display" id="objectDisplay35"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 36 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">36</span> Array Operations</h3>
+                        <p>Start with let nums = [5, 2, 9, 1]; Add 10 to the end, remove the first element, then log the array and its length.</p>
+                        <div class="code-block">
+let nums = [5, 2, 9, 1];
+
+// Add to end
+nums.push(10);
+
+// Remove from beginning
+nums.shift();
+
+console.log("Array:", nums);
+console.log("Length:", nums.length);
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="arrayOpsBtn">Run Array Operations</button>
+                            <div class="result" id="result36">
+                                <h4>Console Output:</h4>
+                                <div class="console-output" id="consoleOutput36"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 37 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">37</span> Array Sort</h3>
+                        <p>Given let letters = ["b", "a", "c"]; Sort ascending alphabetically; log the result.</p>
+                        <div class="code-block">
+let letters = ["b", "a", "c"];
+
+letters.sort();
+console.log(letters); // ["a", "b", "c"]
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="sortLettersBtn">Sort Letters</button>
+                            <div class="result" id="result37">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput37"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 38 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">38</span> Numeric Sort</h3>
+                        <p>Sort numbers correctly: let scores = [40, 100, 1, 5, 25, 10]; Write a custom compare to sort numerically ascending.</p>
+                        <div class="code-block">
+let scores = [40, 100, 1, 5, 25, 10];
+
+// Correct numeric sort
+scores.sort((a, b) => a - b);
+console.log(scores); // [1, 5, 10, 25, 40, 100]
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="sortNumbersBtn">Sort Numbers</button>
+                            <div class="result" id="result38">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput38"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 39 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">39</span> Array Splice - Insert</h3>
+                        <p>Use splice to insert "blue" at index 1 into: let colors = ["red", "green"]; result should be ["red","blue","green"].</p>
+                        <div class="code-block">
+let colors = ["red", "green"];
+
+// Insert at index 1
+colors.splice(1, 0, "blue");
+console.log(colors); // ["red", "blue", "green"]
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="spliceInsertBtn">Insert with Splice</button>
+                            <div class="result" id="result39">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput39"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge 40 -->
+                    <div class="challenge">
+                        <h3><span class="challenge-number">40</span> Array Splice - Remove</h3>
+                        <p>Remove 2 items starting at index 1 from: let cities = ["Cairo","Dubai","Amman","Doha","Riyadh"]; then log the resulting array.</p>
+                        <div class="code-block">
+let cities = ["Cairo", "Dubai", "Amman", "Doha", "Riyadh"];
+
+// Remove 2 items starting at index 1
+cities.splice(1, 2);
+console.log(cities); // ["Cairo", "Doha", "Riyadh"]
+                        </div>
+                        <div class="demo-section">
+                            <h4>Try It Out</h4>
+                            <button id="spliceRemoveBtn">Remove with Splice</button>
+                            <div class="result" id="result40">
+                                <h4>Result:</h4>
+                                <div class="console-output" id="consoleOutput40"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>JavaScript Code Challenges - Complete Set: 40 Questions</p>
+    </footer>
+
+    <script>
+        // Control Structures Section (Challenges 1-20)
+        
+        // Challenge 1
+        document.getElementById('classifyBtn').addEventListener('click', function() {
+            const age = parseInt(document.getElementById('ageInput').value);
+            
+            if (isNaN(age) || age < 0 || age > 120) {
+                alert('Please enter a valid age between 0 and 120');
+                return;
+            }
+            
+            let status;
+            if (age < 13) status = "child";
+            else if (age <= 17) status = "teen";
+            else status = "adult";
+            
+            document.getElementById('result1Text').textContent = `At ${age} years old, you are classified as a ${status}.`;
+            document.getElementById('result1').style.display = 'block';
+        });
+        
+        // Challenge 2
+        document.getElementById('truthyFalsyBtn').addEventListener('click', function() {
+            let x = 0;
+            let output = "";
+            
+            if (x) { 
+                output = "truthy"; 
+            } else { 
+                output = "falsy"; 
+            }
+            
+            document.getElementById('consoleOutput2').innerHTML = `<span class="falsy">${output}</span>`;
+            document.getElementById('result2').style.display = 'block';
+        });
+        
+        // Challenge 3
+        document.getElementById('checkNumberBtn').addEventListener('click', function() {
+            const num = parseFloat(document.getElementById('numberInput').value);
+            
+            if (isNaN(num)) {
+                alert('Please enter a valid number');
+                return;
+            }
+            
+            let result;
+            if (num > 0) result = "positive";
+            else if (num < 0) result = "negative";
+            else result = "zero";
+            
+            document.getElementById('result3Text').textContent = `${num} is ${result}.`;
+            document.getElementById('result3').style.display = 'block';
+        });
+        
+        // Challenge 4
+        document.getElementById('equalityBtn').addEventListener('click', function() {
+            let a = "10";
+            let b = 10;
+            let output = "";
+            
+            if (a == b) {
+                output += "a == b is true (loose equality)\n";
+            } else {
+                output += "a == b is false (loose equality)\n";
+            }
+            
+            if (a === b) {
+                output += "a === b is true (strict equality)\n";
+            } else {
+                output += "a === b is false (strict equality)\n";
+            }
+            
+            document.getElementById('consoleOutput4').textContent = output;
+            document.getElementById('result4').style.display = 'block';
+        });
+        
+        // Challenge 5
+        document.getElementById('calculateGradeBtn').addEventListener('click', function() {
+            const score = parseInt(document.getElementById('scoreInput').value);
+            
+            if (isNaN(score) || score < 0 || score > 100) {
+                alert('Please enter a valid score between 0 and 100');
+                return;
+            }
+            
+            let grade;
+            if (score >= 90) grade = "A";
+            else if (score >= 80) grade = "B";
+            else if (score >= 70) grade = "C";
+            else if (score >= 60) grade = "D";
+            else grade = "F";
+            
+            document.getElementById('result5Text').textContent = `With a score of ${score}, your grade is ${grade}.`;
+            document.getElementById('result5').style.display = 'block';
+        });
+        
+        // Challenge 6
+        document.getElementById('buggyTempBtn').addEventListener('click', function() {
+            const temp = parseInt(document.getElementById('tempInput').value) || 30;
+            let output = "";
+            
+            // Buggy version
+            if (temp > 30) output += "hot";
+            else if (temp > 20) output += "warm";
+            else output += "cold";
+            
+            document.getElementById('consoleOutput6').innerHTML = `Buggy code output: <span class="${output === 'warm' ? 'truthy' : 'falsy'}">${output}</span>`;
+            document.getElementById('result6').style.display = 'block';
+        });
+        
+        document.getElementById('fixedTempBtn').addEventListener('click', function() {
+            const temp = parseInt(document.getElementById('tempInput').value) || 30;
+            let output = "";
+            
+            // Fixed version
+            if (temp >= 30) output += "hot";
+            else if (temp >= 20) output += "warm";
+            else output += "cold";
+            
+            document.getElementById('consoleOutput6').innerHTML = `Fixed code output: <span class="${output === 'warm' ? 'truthy' : 'falsy'}">${output}</span>`;
+            document.getElementById('result6').style.display = 'block';
+        });
+        
+        // Challenge 7
+        document.getElementById('checkEvenOddBtn').addEventListener('click', function() {
+            const n = parseInt(document.getElementById('evenOddInput').value);
+            
+            if (isNaN(n)) {
+                alert('Please enter a valid integer');
+                return;
+            }
+            
+            const result = (n % 2 === 0) ? "even" : "odd";
+            document.getElementById('result7Text').textContent = `${n} is ${result}.`;
+            document.getElementById('result7').style.display = 'block';
+        });
+        
+        // Challenge 8
+        document.getElementById('checkPermissionBtn').addEventListener('click', function() {
+            const role = document.getElementById('roleSelect').value;
+            const active = document.getElementById('activeCheck').value === "true";
+            
+            let output = "";
+            if ((role === "admin" || role === "editor") && active) {
+                output = "can-edit";
+            } else {
+                output = "cannot edit";
+            }
+            
+            document.getElementById('consoleOutput8').textContent = output;
+            document.getElementById('result8').style.display = 'block';
+        });
+        
+        // Challenge 9
+        document.getElementById('sumLoopBtn').addEventListener('click', function() {
+            let sum = 0;
+            for (let i = 1; i <= 100; i++) {
+                sum += i;
+            }
+            document.getElementById('consoleOutput9').textContent = `Sum of numbers 1 to 100: ${sum}`;
+            document.getElementById('result9').style.display = 'block';
+        });
+        
+        // Challenge 10
+        document.getElementById('countdownBtn').addEventListener('click', function() {
+            let output = "";
+            let count = 5;
+            while (count > 0) {
+                output += count + "\n";
+                count--;
+            }
+            document.getElementById('consoleOutput10').textContent = output;
+            document.getElementById('result10').style.display = 'block';
+        });
+        
+        // Challenge 11
+        document.getElementById('doWhileBtn').addEventListener('click', function() {
+            let output = "";
+            let count = 0;
+            do {
+                output += "Count: " + count + "\n";
+                count++;
+            } while (count < 3);
+            document.getElementById('consoleOutput11').textContent = output;
+            document.getElementById('result11').style.display = 'block';
+        });
+        
+        // Challenge 12
+        document.getElementById('multiplesBtn').addEventListener('click', function() {
+            let output = "";
+            for (let i = 1; i <= 10; i++) {
+                output += (3 * i) + "\n";
+            }
+            document.getElementById('consoleOutput12').textContent = output;
+            document.getElementById('result12').style.display = 'block';
+        });
+        
+        // Challenge 13
+        document.getElementById('infiniteLoopBtn').addEventListener('click', function() {
+            alert("This would create an infinite loop! Let's run the fixed version instead.");
+            document.getElementById('fixedLoopBtn').click();
+        });
+        
+        document.getElementById('fixedLoopBtn').addEventListener('click', function() {
+            let output = "";
+            let i = 0;
+            while (i < 3) { 
+                output += i + "\n";
+                i++;
+            }
+            document.getElementById('consoleOutput13').textContent = output;
+            document.getElementById('result13').style.display = 'block';
+        });
+        
+        // Challenge 14
+        document.getElementById('factorialBtn').addEventListener('click', function() {
+            const n = parseInt(document.getElementById('factorialInput').value);
+            
+            if (isNaN(n) || n < 0) {
+                alert('Please enter a valid non-negative number');
+                return;
+            }
+            
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            
+            document.getElementById('result14Text').textContent = `${n}! = ${result}`;
+            document.getElementById('result14').style.display = 'block';
+        });
+        
+        // Challenge 15
+        document.getElementById('stringBuilderBtn').addEventListener('click', function() {
+            let str = "";
+            for (let i = 0; i < 5; i++) {
+                str += "#";
+            }
+            document.getElementById('consoleOutput15').textContent = str;
+            document.getElementById('result15').style.display = 'block';
+        });
+        
+        // Challenge 16
+        document.getElementById('divisibleCountBtn').addEventListener('click', function() {
+            let count = 0;
+            for (let i = 1; i <= 50; i++) {
+                if (i % 2 === 0 && i % 5 === 0) {
+                    count++;
+                }
+            }
+            document.getElementById('consoleOutput16').textContent = `Numbers divisible by 2 and 5 between 1-50: ${count}`;
+            document.getElementById('result16').style.display = 'block';
+        });
+        
+        // Challenge 17
+        document.getElementById('checkDayBtn').addEventListener('click', function() {
+            const day = document.getElementById('daySelect').value;
+            let result;
+            
+            switch(day) {
+                case "Mon":
+                case "Tue":
+                case "Wed":
+                case "Thu":
+                case "Fri":
+                    result = "weekday";
+                    break;
+                case "Sat":
+                case "Sun":
+                    result = "weekend";
+                    break;
+                default:
+                    result = "invalid day";
+            }
+            
+            document.getElementById('result17Text').textContent = `${day} is a ${result}.`;
+            document.getElementById('result17').style.display = 'block';
+        });
+        
+        // Challenge 18
+        document.getElementById('seasonBtn').addEventListener('click', function() {
+            const month = parseInt(document.getElementById('monthInput').value);
+            
+            if (isNaN(month) || month < 1 || month > 12) {
+                alert('Please enter a valid month (1-12)');
+                return;
+            }
+            
+            let season;
+            switch(month) {
+                case 12: case 1: case 2:
+                    season = "Winter";
+                    break;
+                case 3: case 4: case 5:
+                    season = "Spring";
+                    break;
+                case 6: case 7: case 8:
+                    season = "Summer";
+                    break;
+                case 9: case 10: case 11:
+                    season = "Autumn";
+                    break;
+                default:
+                    season = "Invalid month";
+            }
+            
+            document.getElementById('result18Text').textContent = `Month ${month} is in ${season}.`;
+            document.getElementById('result18').style.display = 'block';
+        });
+        
+        // Challenge 19
+        document.getElementById('trafficLightBtn').addEventListener('click', function() {
+            const color = "green";
+            let output = "";
+            
+            switch (color) {
+                case "red": 
+                    output = "stop"; 
+                    break;
+                case "yellow": 
+                    output = "slow"; 
+                    break;
+                default: 
+                    output = "go";
+            }
+            
+            document.getElementById('consoleOutput19').textContent = output;
+            document.getElementById('result19').style.display = 'block';
+        });
+        
+        // Challenge 20
+        function start() { return "Starting..."; }
+        function stop() { return "Stopping..."; }
+        function pause() { return "Pausing..."; }
+        
+        document.getElementById('commandBtn').addEventListener('click', function() {
+            const command = document.getElementById('commandSelect').value;
+            let output = "";
+            
+            switch(command) {
+                case "start":
+                    output = start();
+                    break;
+                case "stop":
+                    output = stop();
+                    break;
+                case "pause":
+                    output = pause();
+                    break;
+                default:
+                    output = "unknown command";
+            }
+            
+            document.getElementById('consoleOutput20').textContent = output;
+            document.getElementById('result20').style.display = 'block';
+        });
+        
+        // Functions Section (Challenges 21-30)
+        
+        // Challenge 21
+        function add(a, b) {
+            return a + b;
+        }
+        
+        document.getElementById('addBtn').addEventListener('click', function() {
+            const a = parseFloat(document.getElementById('addA').value) || 0;
+            const b = parseFloat(document.getElementById('addB').value) || 0;
+            const result = add(a, b);
+            document.getElementById('consoleOutput21').textContent = `${a} + ${b} = ${result}`;
+            document.getElementById('result21').style.display = 'block';
+        });
+        
+        // Challenge 22
+        const greet = function(name) {
+            return `Hello, ${name}`;
+        };
+        
+        document.getElementById('greetBtn').addEventListener('click', function() {
+            const name = document.getElementById('greetName').value || "Guest";
+            const result = greet(name);
+            document.getElementById('consoleOutput22').textContent = result;
+            document.getElementById('result22').style.display = 'block';
+        });
+        
+        // Challenge 23
+        document.getElementById('timeoutBtn').addEventListener('click', function() {
+            const delay = parseInt(document.getElementById('delayInput').value) || 1000;
+            document.getElementById('consoleOutput23').textContent = `Timer set for ${delay}ms...`;
+            
+            setTimeout(function() {
+                document.getElementById('consoleOutput23').textContent = "done";
+            }, delay);
+        });
+        
+        // Challenge 24
+        document.getElementById('hoistingBtn').addEventListener('click', function() {
+            let output = "";
+            
+            // This works due to hoisting
+            output += "declared() called: " + declared() + "\n";
+            
+            // This would cause an error, so we catch it
+            try {
+                output += "expressed() called: " + expressed();
+            } catch (e) {
+                output += "expressed() called: " + e.message;
+            }
+            
+            document.getElementById('consoleOutput24').textContent = output;
+            document.getElementById('result24').style.display = 'block';
+        });
+        
+        function declared() { return "A"; }
+        const expressed = function() { return "B"; };
+        
+        // Challenge 25
+        function isEven(n) {
+            return n % 2 === 0;
+        }
+        
+        document.getElementById('evenOddBtn25').addEventListener('click', function() {
+            const num = parseInt(document.getElementById('evenOddInput25').value) || 0;
+            let result;
+            if (isEven(num)) {
+                result = "even";
+            } else {
+                result = "odd";
+            }
+            document.getElementById('consoleOutput25').textContent = `${num} is ${result}`;
+            document.getElementById('result25').style.display = 'block';
+        });
+        
+        // Challenge 26
+        function pow(base, exp = 2) {
+            return Math.pow(base, exp);
+        }
+        
+        document.getElementById('powBtn').addEventListener('click', function() {
+            const base = parseFloat(document.getElementById('powBase').value) || 0;
+            const expInput = document.getElementById('powExp').value;
+            const exp = expInput === "" ? 2 : parseFloat(expInput);
+            const result = pow(base, exp);
+            document.getElementById('consoleOutput26').textContent = `${base}^${exp} = ${result}`;
+            document.getElementById('result26').style.display = 'block';
+        });
+        
+        // Challenge 27
+        function formatName(first, last = "") {
+            return `${first} ${last}`.trim();
+        }
+        
+        document.getElementById('formatNameBtn').addEventListener('click', function() {
+            const first = document.getElementById('firstName').value || "";
+            const last = document.getElementById('lastName').value || "";
+            const result = formatName(first, last);
+            document.getElementById('consoleOutput27').textContent = `"${result}"`;
+            document.getElementById('result27').style.display = 'block';
+        });
+        
+        // Challenge 28
+        function safeDivide(a, b = 1) {
+            if (b === 0) return "∞";
+            return a / b;
+        }
+        
+        document.getElementById('divideBtn').addEventListener('click', function() {
+            const a = parseFloat(document.getElementById('dividend').value) || 0;
+            const bInput = document.getElementById('divisor').value;
+            const b = bInput === "" ? 1 : parseFloat(bInput);
+            const result = safeDivide(a, b);
+            document.getElementById('consoleOutput28').textContent = `${a} / ${b} = ${result}`;
+            document.getElementById('result28').style.display = 'block';
+        });
+        
+        // Challenge 29
+        function applyDiscount(price, percent = 10) {
+            return price * (1 - percent/100);
+        }
+        
+        document.getElementById('discountBtn').addEventListener('click', function() {
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            const discountInput = document.getElementById('discount').value;
+            const discount = discountInput === "" ? 10 : parseFloat(discountInput);
+            const result = applyDiscount(price, discount);
+            document.getElementById('consoleOutput29').textContent = `Price after ${discount}% discount: $${result.toFixed(2)}`;
+            document.getElementById('result29').style.display = 'block';
+        });
+        
+        // Challenge 30
+        function repeatText(text, times = 1) {
+            let result = "";
+            for (let i = 0; i < times; i++) {
+                result += text;
+            }
+            return result;
+        }
+        
+        document.getElementById('repeatBtn').addEventListener('click', function() {
+            const text = document.getElementById('repeatText').value || "";
+            const timesInput = document.getElementById('repeatTimes').value;
+            const times = timesInput === "" ? 1 : parseInt(timesInput);
+            const result = repeatText(text, times);
+            document.getElementById('consoleOutput30').textContent = `"${result}"`;
+            document.getElementById('result30').style.display = 'block';
+        });
+        
+        // Objects & Arrays Section (Challenges 31-40)
+        
+        // Challenge 31
+        document.getElementById('bookBtn').addEventListener('click', function() {
+            const book = {
+                title: "The Great Gatsby",
+                author: "F. Scott Fitzgerald",
+                year: 1925
+            };
+            document.getElementById('consoleOutput31').textContent = book.title;
+            document.getElementById('result31').style.display = 'block';
+        });
+        
+        // Challenge 32
+        document.getElementById('objectOpsBtn').addEventListener('click', function() {
+            const book = {
+                title: "The Great Gatsby",
+                author: "F. Scott Fitzgerald",
+                year: 1925
+            };
+            
+            let output = "Initial book: " + JSON.stringify(book, null, 2) + "\n\n";
+            
+            // Add property
+            book.pages = 218;
+            output += "After adding pages: " + JSON.stringify(book, null, 2) + "\n\n";
+            
+            // Delete property
+            delete book.year;
+            output += "After deleting year: " + JSON.stringify(book, null, 2);
+            
+            document.getElementById('consoleOutput32').textContent = output;
+            document.getElementById('result32').style.display = 'block';
+        });
+        
+        // Challenge 33
+        function fullName(user) {
+            return `${user.first} ${user.last}`;
+        }
+        
+        document.getElementById('fullNameBtn').addEventListener('click', function() {
+            const first = document.getElementById('userFirst').value || "";
+            const last = document.getElementById('userLast').value || "";
+            const user = { first, last };
+            const result = fullName(user);
+            document.getElementById('consoleOutput33').textContent = result;
+            document.getElementById('result33').style.display = 'block';
+        });
+        
+        // Challenge 34
+        document.getElementById('updateAgeBtn').addEventListener('click', function() {
+            const person = { name: "Lina", age: 25 };
+            
+            let output = "Before: " + JSON.stringify(person) + "\n";
+            person.age = 26;
+            output += "After: " + JSON.stringify(person);
+            
+            document.getElementById('consoleOutput34').textContent = output;
+            document.getElementById('result34').style.display = 'block';
+        });
+        
+        // Challenge 35
+        document.getElementById('toggleThemeBtn').addEventListener('click', function() {
+            const settings = {
+                theme: "light",
+                lang: "en"
+            };
+            
+            // Toggle theme
+            if (settings.theme === "light") {
+                settings.theme = "dark";
+            } else {
+                settings.theme = "light";
+            }
+            
+            document.getElementById('objectDisplay35').textContent = JSON.stringify(settings, null, 2);
+            document.getElementById('result35').style.display = 'block';
+        });
+        
+        // Challenge 36
+        document.getElementById('arrayOpsBtn').addEventListener('click', function() {
+            let nums = [5, 2, 9, 1];
+            
+            let output = "Initial array: " + JSON.stringify(nums) + "\n";
+            
+            // Add to end
+            nums.push(10);
+            output += "After push(10): " + JSON.stringify(nums) + "\n";
+            
+            // Remove from beginning
+            nums.shift();
+            output += "After shift(): " + JSON.stringify(nums) + "\n";
+            output += "Final length: " + nums.length;
+            
+            document.getElementById('consoleOutput36').textContent = output;
+            document.getElementById('result36').style.display = 'block';
+        });
+        
+        // Challenge 37
+        document.getElementById('sortLettersBtn').addEventListener('click', function() {
+            let letters = ["b", "a", "c"];
+            letters.sort();
+            document.getElementById('consoleOutput37').textContent = JSON.stringify(letters);
+            document.getElementById('result37').style.display = 'block';
+        });
+        
+        // Challenge 38
+        document.getElementById('sortNumbersBtn').addEventListener('click', function() {
+            let scores = [40, 100, 1, 5, 25, 10];
+            scores.sort((a, b) => a - b);
+            document.getElementById('consoleOutput38').textContent = JSON.stringify(scores);
+            document.getElementById('result38').style.display = 'block';
+        });
+        
+        // Challenge 39
+        document.getElementById('spliceInsertBtn').addEventListener('click', function() {
+            let colors = ["red", "green"];
+            colors.splice(1, 0, "blue");
+            document.getElementById('consoleOutput39').textContent = JSON.stringify(colors);
+            document.getElementById('result39').style.display = 'block';
+        });
+        
+        // Challenge 40
+        document.getElementById('spliceRemoveBtn').addEventListener('click', function() {
+            let cities = ["Cairo", "Dubai", "Amman", "Doha", "Riyadh"];
+            cities.splice(1, 2);
+            document.getElementById('consoleOutput40').textContent = JSON.stringify(cities);
+            document.getElementById('result40').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
